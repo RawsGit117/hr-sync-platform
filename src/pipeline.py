@@ -1,3 +1,5 @@
+# ETL-Pipeline (Extract -> aus 2 REST-APIs, Transform -> Daten zusammenführen, erkennen & berechnen und
+# Load -> in DB speichern
 import sqlite3
 from pathlib import Path
 import pandas as pd
@@ -27,6 +29,7 @@ def fetch_api_data(base_url: str = API_BASE_URL) -> tuple[dict, pd.DataFrame, pd
 
 def detect_conflicts(df_time: pd.DataFrame, df_vac: pd.DataFrame, employees: dict) -> pd.DataFrame:
     """Findet Tage, an denen ein Mitarbeiter Projektzeit gebucht hat, obwohl Urlaub genehmigt war."""
+    # Nur genehmigte Anträge werden beachtet, offene ignoriert
     approved_vac = df_vac[df_vac["status"] == "approved"]
 
     # Inner Join auf user_id und date findet exakte Überschneidungen

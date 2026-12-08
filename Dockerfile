@@ -11,8 +11,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Restlichen Projektcode kopieren
 COPY . .
 
+# Start-Skript ausführbar machen (inkl. Fix für Windows-Zeilenumbrüche -> "sed")
+RUN sed -i 's/\r$//' entrypoint.sh && chmod +x entrypoint.sh
+
 # Streamlit-Port freigeben
 EXPOSE 8501
 
-# Dashboard starten (0.0.0.0 macht es außerhalb des Containers erreichbar)
-CMD ["streamlit", "run", "src/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+# Entrypoint starten
+CMD ["./entrypoint.sh"]
